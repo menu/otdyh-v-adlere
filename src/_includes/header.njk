@@ -1,0 +1,14 @@
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="header__logo">{{ site.name }}</a>
+      <nav class="header__nav">
+        {%- for link in site.navLinks %}
+        <a href="{{ link.href }}">{{ link.text }}</a>
+        {%- endfor %}
+      </nav>
+      <button class="header__burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>

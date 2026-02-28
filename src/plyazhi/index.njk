@@ -1,0 +1,206 @@
+---json
+{
+  "permalink": "/plyazhi/index.html"
+}
+---
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="section" id="obzor">
+      <div class="container">
+        <h2 class="section__title">Побережье Адлера: что нужно знать</h2>
+        <p class="section__intro">Побережье Адлера тянется на 12 км и делится на три зоны — каждая со своим характером. Большинство пляжей бесплатные и галечные, но есть и песчаные участки.</p>
+
+        <div class="bp-overview-grid">
+          {%- for item in overview %}
+          {% set icon = item.icon %}{% set title = item.title %}{% set text = item.text %}{% set modifier = "overview" %}
+          {% include "components/icon-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section class="section section--alt" id="karta">
+      <div class="container">
+        <h2 class="section__title">Карта пляжей Адлера</h2>
+        <p class="section__intro">Все 22 пляжа на схеме побережья. Нажмите на метку, чтобы перейти к описанию.</p>
+
+        {% include "components/bp-map.njk" %}
+      </div>
+    </section>
+
+    <!-- ===== BEACH ZONES ===== -->
+    {%- for zone in beachZones %}
+    <section class="section {{ zone.sectionMod }}" id="{{ zone.id }}">
+      <div class="container">
+        <h2 class="section__title">{{ zone.title }}</h2>
+        <p class="section__intro">{{ zone.intro }}</p>
+
+        <div class="{{ zone.gridClass }}">
+          {%- for b in zone.beaches %}
+          {% set slug = b.slug %}{% set imgSlug = b.imgSlug %}{% set zone = b.zone %}{% set type = b.type %}{% set audience = b.audience %}{% set paid = b.paid %}{% set featured = b.featured %}{% set title = b.title %}{% set badge = b.badge %}{% set badgeMod = b.badgeMod %}{% set extraBadge = b.extraBadge %}{% set extraBadgeMod = b.extraBadgeMod %}{% set tags = b.tags %}{% set attrs = b.attrs %}{% set text = b.text %}{% set pros = b.pros %}{% set cons = b.cons %}
+          {% include "components/bp-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endfor %}
+
+    <!-- ===== SANDY BEACHES ===== -->
+    <section class="section" id="peschanye">
+      <div class="container">
+        <h2 class="section__title">Песчаные пляжи Адлера</h2>
+        <p class="section__intro">Натурального песка на побережье Адлера нет — весь песок привозной. Но выбор есть: от бесплатных песчаных участков до премиум-пляжей.</p>
+
+        <div class="bp-sand-grid">
+          {%- for card in sandCards %}
+          {% set modifier = card.modifier %}{% set title = card.title %}{% set items = card.items %}
+          {% include "components/bp-sand-card.njk" %}
+          {%- endfor %}
+        </div>
+
+        <div class="bp-tip-box">
+          <strong>Совет:</strong> {{ sandTip }}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOR KIDS ===== -->
+    <section class="section section--alt" id="deti">
+      <div class="container">
+        <h2 class="section__title">Лучшие пляжи Адлера для детей</h2>
+        <p class="section__intro">Критерии выбора: пологий вход в море, мелкая галька или песок, спасатели, детская инфраструктура, медпункт.</p>
+
+        <div class="bp-kids-grid">
+          {%- for item in kidsCards %}
+          {% set rank = item.rank %}{% set medal = item.medal %}{% set slug = item.slug %}{% set title = item.title %}{% set why = item.why %}
+          {% include "components/bp-kids-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICES ===== -->
+    <section class="section" id="tseny">
+      <div class="container">
+        <h2 class="section__title">Цены на пляжах Адлера 2026</h2>
+        <p class="section__intro">Большинство пляжей — бесплатные. Платить нужно за инвентарь и вход на премиум-пляжи.</p>
+
+        <div class="bp-prices-grid">
+          {%- for card in priceCards %}
+          {% set title = card.title %}{% set items = card.items %}
+          {% include "components/bp-price-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPARISON TABLE ===== -->
+    <section class="section section--alt" id="sravnenie">
+      <div class="container">
+        <h2 class="section__title">Сравнительная таблица всех пляжей</h2>
+        <p class="section__intro">Все 22 пляжа в одной таблице. Нажмите на заголовок столбца для сортировки.</p>
+
+        <div class="bp-table-filters">
+          {%- for f in comparisonFilters %}
+          <button class="beach-filter{% if loop.first %} active{% endif %}" data-tfilter="{{ f.value }}">{{ f.label }}</button>
+          {%- endfor %}
+        </div>
+
+        <div class="bp-comparison-wrap">
+          <table class="bp-comparison-table">
+            <thead>
+              <tr>
+                <th>Пляж</th>
+                <th>Зона</th>
+                <th>Покрытие</th>
+                <th>Длина</th>
+                <th>Вход</th>
+                <th>Дети</th>
+                <th>Спасатели</th>
+                <th>Еда</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in comparisonRows %}
+              <tr data-tzone="{{ row.zone }}" data-ttype="{{ row.ttype }}" data-tpaid="{{ row.tpaid }}" data-taudience="{{ row.taudience }}">
+                <td><a href="#beach-{{ row.slug }}">{{ row.name }}</a></td>
+                <td>{{ row.zoneLabel }}</td>
+                <td>{{ row.typeLabel }}</td>
+                <td>{{ row.length }}</td>
+                <td>{{ row.paidLabel }}</td>
+                <td>{% if row.kids %}&#9989;{% else %}&#10060;{% endif %}</td>
+                <td>{% if row.lifeguards %}&#9989;{% else %}&#10060;{% endif %}</td>
+                <td>{% if row.food %}&#9989;{% else %}&#10060;{% endif %}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WATER TEMPERATURE ===== -->
+    <section class="section" id="temperatura">
+      <div class="container">
+        <h2 class="section__title">Температура воды по месяцам</h2>
+        <p class="section__intro">Купальный сезон длится с конца мая по октябрь. Пик — июль-август.</p>
+
+        <div class="bp-temp-chart">
+          {%- for item in tempBars %}
+          {% set month = item.month %}{% set value = item.value %}{% set barHeight = item.barHeight %}{% set peak = item.peak %}
+          {% include "components/bp-temp-bar.njk" %}
+          {%- endfor %}
+        </div>
+
+        <div class="bp-temp-rec">
+          {%- for rec in tempRecs %}
+          <div class="bp-temp-rec__item">
+            <strong>{{ rec.title }}</strong>
+            <span>{{ rec.text }}</span>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIPS ===== -->
+    <section class="section section--alt" id="sovety">
+      <div class="container">
+        <h2 class="section__title">Советы для пляжного отдыха</h2>
+        <p class="section__intro">Практические рекомендации от бывалых — чтобы отпуск прошёл без неприятных сюрпризов.</p>
+
+        <div class="bp-tips-grid">
+          {%- for item in tipCards %}
+          {% set icon = item.icon %}{% set title = item.title %}{% set text = item.text %}{% set modifier = "tip" %}
+          {% include "components/icon-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section__title">Часто задаваемые вопросы о пляжах Адлера</h2>
+        <div class="faq-list">
+          {%- for item in faq %}
+          {% set question = item.question %}{% set answer = item.answer %}
+          {% include "components/faq-item.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CROSSLINKS ===== -->
+    <section class="section section--alt" id="links">
+      <div class="container">
+        <h2 class="section__title">Читайте также</h2>
+        <div class="crosslinks-grid">
+          {%- for item in crosslinks %}
+          {% set href = item.href %}{% set title = item.title %}{% set desc = item.desc %}
+          {% include "components/crosslink-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>

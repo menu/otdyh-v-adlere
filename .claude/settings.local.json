@@ -2,7 +2,30 @@
   "permissions": {
     "allow": [
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(gh auth status:*)",
+      "Bash(gh repo create:*)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "WebFetch(domain:commons.wikimedia.org)",
+      "WebFetch(domain:ru.wikipedia.org)",
+      "mcp__Claude_in_Chrome__update_plan",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer",
+      "WebFetch(domain:travelrussia.ru)",
+      "WebFetch(domain:guruturizma.ru)",
+      "WebFetch(domain:www.tutu.ru)",
+      "WebFetch(domain:www.kp.ru)",
+      "WebFetch(domain:venividi.ru)",
+      "WebFetch(domain:tonkosti.ru)",
+      "WebFetch(domain:www.putevka.com)",
+      "Bash(ls:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx @11ty/eleventy)",
+      "Bash(node -e:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where eleventy)"
     ]
   }
 }

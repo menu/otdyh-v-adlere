@@ -1,0 +1,21 @@
+        <article class="district-card" data-fade>
+          <div class="district-card__img district-card__img--{{ slug }}"></div>
+          <div class="district-card__body">
+            <h3 class="district-card__title">{{ title }}</h3>
+            <span class="district-card__tag district-card__tag--{{ tagMod }}">{{ tag }}</span>
+            <p class="district-card__text">{{ text }}</p>
+            <ul class="district-card__meta">
+              {%- for item in meta %}
+              <li><strong>{{ item.label }}:</strong> {{ item.value }}</li>
+              {%- endfor %}
+            </ul>
+            <div class="district-card__pros-cons">
+              {%- for pro in pros %}
+              <div><span class="plus">+</span> {{ pro }}</div>
+              {%- endfor %}
+              {%- for con in cons %}
+              <div><span class="minus">&minus;</span> {{ con }}</div>
+              {%- endfor %}
+            </div>
+          </div>
+        </article>

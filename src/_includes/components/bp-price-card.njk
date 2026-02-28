@@ -1,0 +1,8 @@
+        <div class="bp-price-card" data-fade>
+          <h3 class="bp-price-card__title">{{ title }}</h3>
+          <ul class="bp-price-card__list">
+            {%- for item in items %}
+            <li>{{ item.text }} — <strong>{{ item.price }}</strong></li>
+            {%- endfor %}
+          </ul>
+        </div>

@@ -1,0 +1,11 @@
+{
+  "name": "Путеводитель по Адлеру",
+  "year": 2026,
+  "domain": "отдых-в-адлере.рф",
+  "navLinks": [
+    { "href": "/index.html#dostoprimechatelnosti", "text": "Что посмотреть" },
+    { "href": "/plyazhi/", "text": "Пляжи" },
+    { "href": "/index.html#zhilyo", "text": "Жильё" },
+    { "href": "/index.html#tseny", "text": "Цены" }
+  ]
+}

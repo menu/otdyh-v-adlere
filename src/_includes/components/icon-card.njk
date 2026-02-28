@@ -1,0 +1,5 @@
+        <div class="icon-card{{ ' icon-card--' + modifier if modifier else '' }}" data-fade>
+          <div class="icon-card__icon">{{ icon }}</div>
+          <h3 class="icon-card__title">{{ title }}</h3>
+          <p class="icon-card__text">{{ text | safe }}</p>
+        </div>

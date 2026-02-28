@@ -1,0 +1,8 @@
+        <div class="bp-sand-card bp-sand-card--{{ modifier }}" data-fade>
+          <h3 class="bp-sand-card__title">{{ title }}</h3>
+          <ul class="bp-sand-card__list">
+            {%- for item in items %}
+            <li><a href="#beach-{{ item.slug }}"><strong>{{ item.name }}</strong></a> — {{ item.desc }}</li>
+            {%- endfor %}
+          </ul>
+        </div>

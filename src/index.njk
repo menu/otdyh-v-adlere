@@ -1,0 +1,385 @@
+---json
+{
+  "permalink": "/index.html"
+}
+---
+
+    <!-- ===== WHY ADLER ===== -->
+    <section class="section section--why" id="why">
+      <div class="container">
+        <h2 class="section__title">Почему Адлер</h2>
+        <p class="section__intro">Адлер – самый южный и самый развитый курортный район Большого Сочи на побережье Краснодарского края. После Олимпиады-2014 здесь появилась инфраструктура мирового уровня, а природа осталась нетронутой.</p>
+        <div class="features-grid">
+          {%- for item in features %}
+          {% set icon = item.icon %}{% set title = item.title %}{% set text = item.text %}{% set modifier = "feature" %}
+          {% include "components/icon-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DISTRICTS ===== -->
+    <section class="section section--alt" id="rayony">
+      <div class="container">
+        <h2 class="section__title">Районы Адлера: где лучше остановиться</h2>
+        <p class="section__intro">Выбор района определяет характер отдыха. Вот четыре основных варианта.</p>
+        <div class="districts-grid">
+          {%- for item in districts %}
+          {% set slug = item.slug %}{% set title = item.title %}{% set tag = item.tag %}{% set tagMod = item.tagMod %}{% set text = item.text %}{% set meta = item.meta %}{% set pros = item.pros %}{% set cons = item.cons %}
+          {% include "components/district-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ATTRACTIONS ===== -->
+    <section class="section" id="dostoprimechatelnosti">
+      <div class="container">
+        <h2 class="section__title">Что посмотреть в Адлере</h2>
+        <p class="section__intro">Топ-10 мест, которые стоит показать гостям – от олимпийских объектов до природных достопримечательностей.</p>
+        <div class="attractions-grid">
+          {%- for item in attractions %}
+          {% set slug = item.slug %}{% set category = item.category %}{% set title = item.title %}{% set text = item.text %}
+          {% include "components/attraction-card.njk" %}
+          {%- endfor %}
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Все достопримечательности Адлера</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BEACHES ===== -->
+    <section class="section section--alt" id="plyazhi">
+      <div class="container">
+        <h2 class="section__title">Пляжи Адлера</h2>
+        <p class="section__intro">Большинство пляжей галечные, но есть и участки с насыпным песком. Пляжи оборудованы душевыми и туалетами. Вход в воду пологий – удобно для детей.</p>
+        <div class="beach-filters">
+          {%- for f in beachFilters %}
+          <button class="beach-filter{% if f.active %} active{% endif %}" data-filter="{{ f.value }}">{{ f.label }}</button>
+          {%- endfor %}
+        </div>
+        <div class="beaches-grid">
+          {%- for item in beaches %}
+          {% set slug = item.slug %}{% set tags = item.tags %}{% set title = item.title %}{% set type = item.type %}{% set infra = item.infra %}{% set text = item.text %}
+          {% include "components/beach-card.njk" %}
+          {%- endfor %}
+        </div>
+        <div class="section__more">
+          <a href="/plyazhi/" class="btn btn--outline">Подробный обзор всех пляжей</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ACCOMMODATION ===== -->
+    <section class="section" id="zhilyo">
+      <div class="container">
+        <h2 class="section__title">Где остановиться в Адлере</h2>
+        <p class="section__intro">От хостелов и гостиниц за 700 руб/ночь до пятизвёздочных отелей на берегу. Четыре основных формата проживания.</p>
+        <div class="accommodation-tabs">
+          {%- for tab in accommodationTabs %}
+          <button class="accommodation-tab{% if tab.active %} active{% endif %}" data-tab="{{ tab.id }}">{{ tab.label }}</button>
+          {%- endfor %}
+        </div>
+        <div class="accommodation-panels">
+          {%- for tab in accommodationTabs %}
+          <div class="accommodation-panel{% if tab.active %} active{% endif %}" id="panel-{{ tab.id }}">
+            <div class="accommodation-grid">
+              {%- for tier in accommodationPanels[tab.id] %}
+              <div class="accommodation-tier">
+                <h4 class="accommodation-tier__label">{{ tier.label }}</h4>
+                <p class="accommodation-tier__price">{{ tier.price }}</p>
+                <p class="accommodation-tier__desc">{{ tier.desc }}</p>
+              </div>
+              {%- endfor %}
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+        <div class="accommodation-extra">
+          <h3 class="accommodation-extra__title">{{ accommodationExtra.title }}</h3>
+          <p class="accommodation-extra__text">{{ accommodationExtra.text }}</p>
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Подробнее о жилье в Адлере</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KIDS ===== -->
+    <section class="section section--alt" id="deti">
+      <div class="container">
+        <h2 class="section__title">Адлер с детьми</h2>
+        <p class="section__intro">Адлер – один из лучших семейных курортов в России. Вот что показать ребёнку в первую очередь.</p>
+        <div class="kids-grid">
+          {%- for item in kids %}
+          {% set icon = item.icon %}{% set title = item.title %}{% set text = item.text %}{% set age = item.age %}
+          {% include "components/kid-card.njk" %}
+          {%- endfor %}
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Все развлечения для детей</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO GET ===== -->
+    <section class="section" id="dobratsya">
+      <div class="container">
+        <h2 class="section__title">Как добраться до Адлера</h2>
+        <p class="section__intro">Адлер – один из самых доступных курортов: аэропорт и вокзал прямо в городе.</p>
+        <div class="transport-table-wrap">
+          <table class="transport-table">
+            <thead>
+              <tr>
+                <th>Способ</th>
+                <th>Из Москвы</th>
+                <th>Из Петербурга</th>
+                <th>Примерная цена</th>
+                <th>Плюсы</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in transport.rows %}
+              <tr>
+                <td><strong>{{ row.method }}</strong></td>
+                <td>{{ row.moscow }}</td>
+                <td>{{ row.spb }}</td>
+                <td>{{ row.price }}</td>
+                <td>{{ row.pros }}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="inner-transport">
+          <h3 class="inner-transport__title">Транспорт внутри Адлера</h3>
+          <div class="inner-transport__grid">
+            {%- for item in transport.inner %}
+            <div class="inner-transport__item">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.text }}</p>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Подробнее о транспорте</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WEATHER ===== -->
+    <section class="section section--alt" id="pogoda">
+      <div class="container">
+        <h2 class="section__title">Погода в Адлере по месяцам</h2>
+        <p class="section__intro">Субтропический климат, 210+ солнечных дней. Купальный сезон – с конца мая по октябрь.</p>
+        <div class="weather-table-wrap">
+          <table class="weather-table">
+            <thead>
+              <tr>
+                <th>Месяц</th>
+                <th>Воздух днём</th>
+                <th>Вода</th>
+                <th>Дожди</th>
+                <th>Рекомендация</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in weather.rows %}
+              <tr{% if row.peak %} class="weather-table__peak"{% endif %}>
+                <td>{{ row.month }}</td>
+                <td>{{ row.air }} &deg;C</td>
+                <td>{{ row.water }} &deg;C</td>
+                <td>{{ row.rain }}</td>
+                <td><span class="weather-tag weather-tag--{{ row.tagMod }}">{{ row.tag }}</span></td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="when-to-go">
+          <h3 class="when-to-go__title">Когда лучше ехать</h3>
+          <div class="when-to-go__grid">
+            {%- for item in weather.whenToGo %}
+            <div class="when-to-go__item">
+              <strong>{{ item.label }}</strong>
+              <span>{{ item.period }}</span>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Подробнее о погоде</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICES ===== -->
+    <section class="section" id="tseny">
+      <div class="container">
+        <h2 class="section__title">Цены на отдых в Адлере 2026</h2>
+        <p class="section__intro">Ориентировочные цены в высокий сезон (июль-август). В сентябре-октябре скидки до 40%.</p>
+        <div class="prices-table-wrap">
+          <table class="prices-table">
+            <thead>
+              <tr>
+                <th>Категория</th>
+                <th>Бюджет</th>
+                <th>Средний</th>
+                <th>Комфорт</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in prices.rows %}
+              <tr>
+                <td><strong>{{ row.category }}</strong>{% if row.unit %} ({{ row.unit }}){% endif %}</td>
+                <td>{{ row.budget }}</td>
+                <td>{{ row.mid }}</td>
+                <td>{{ row.comfort }}</td>
+              </tr>
+              {%- endfor %}
+              <tr class="prices-table__total">
+                <td><strong>Итого на двоих / неделя</strong></td>
+                <td>{{ prices.total.budget }}</td>
+                <td>{{ prices.total.mid }}</td>
+                <td>{{ prices.total.comfort }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Подробнее о ценах</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOD ===== -->
+    <section class="section section--alt" id="eda">
+      <div class="container">
+        <h2 class="section__title">Где поесть в Адлере</h2>
+        <p class="section__intro">От столовых с домашней едой за 300 рублей до ресторанов с видом на море. Обязательно зайдите на Адлерский рынок.</p>
+        <div class="food-grid">
+          {%- for item in food %}
+          {% set title = item.title %}{% set price = item.price %}{% set text = item.text %}{% set highlight = item.highlight %}
+          {% include "components/food-card.njk" %}
+          {%- endfor %}
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Гид по еде в Адлере</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HEALTH ===== -->
+    <section class="section" id="lechenie">
+      <div class="container">
+        <h2 class="section__title">Лечение и оздоровление</h2>
+        <p class="section__intro">Адлер – бальнеологический курорт с грязелечением, минеральными водами и знаменитой Мацестой.</p>
+        <div class="health-grid">
+          {%- for item in health %}
+          {% set title = item.title %}{% set text = item.text %}
+          {% include "components/health-card.njk" %}
+          {%- endfor %}
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Подробнее о лечении</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXCURSIONS ===== -->
+    <section class="section section--alt" id="ekskursii">
+      <div class="container">
+        <h2 class="section__title">Экскурсии из Адлера</h2>
+        <p class="section__intro">Из Адлера удобно выезжать в горы, Абхазию и по всему побережью Сочи. Доступны групповые и индивидуальные туры.</p>
+        <div class="excursions-grid">
+          {%- for item in excursions %}
+          {% set slug = item.slug %}{% set title = item.title %}{% set distance = item.distance %}{% set text = item.text %}
+          {% include "components/excursion-card.njk" %}
+          {%- endfor %}
+        </div>
+        <div class="section__more">
+          <a href="#" class="btn btn--outline">Все экскурсии из Адлера</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEASONS ===== -->
+    <section class="section" id="sezony">
+      <div class="container">
+        <h2 class="section__title">Адлер в разное время года</h2>
+        <div class="seasons-tabs">
+          {%- for s in seasons %}
+          <button class="season-tab{% if s.active %} active{% endif %}" data-season="{{ s.id }}">{{ s.label }}</button>
+          {%- endfor %}
+        </div>
+        <div class="seasons-panels">
+          {%- for s in seasons %}
+          <div class="season-panel{% if s.active %} active{% endif %}" id="season-{{ s.id }}">
+            <h3>{{ s.heading }}</h3>
+            <p>{{ s.text | safe }}</p>
+            <a href="{{ s.link }}">{{ s.linkText }} &rarr;</a>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INFRASTRUCTURE ===== -->
+    <section class="section section--alt" id="infrastruktura">
+      <div class="container">
+        <h2 class="section__title">Инфраструктура курорта</h2>
+        <p class="section__intro">В Адлере есть всё необходимое для комфортного отдыха – от банкоматов до детских площадок.</p>
+        <div class="infra-grid">
+          {%- for item in infra %}
+          <div class="infra-card">
+            <h3 class="infra-card__title">{{ item.title }}</h3>
+            <p class="infra-card__text">{{ item.text }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOOKING TIPS ===== -->
+    <section class="section" id="bronirovanie">
+      <div class="container">
+        <h2 class="section__title">Бронирование и советы туристам</h2>
+        <p class="section__intro">Полезная информация для планирования путешествия в Адлер.</p>
+        <div class="tips-grid">
+          {%- for item in tips %}
+          <div class="tip-card">
+            <h3 class="tip-card__title">{{ item.title }}</h3>
+            <p class="tip-card__text">{{ item.text }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <h2 class="section__title">Часто задаваемые вопросы</h2>
+        <div class="faq-list">
+          {%- for item in faq %}
+          {% set question = item.question %}{% set answer = item.answer %}
+          {% include "components/faq-item.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CROSSLINKS ===== -->
+    <section class="section" id="links">
+      <div class="container">
+        <h2 class="section__title">Читайте также</h2>
+        <div class="crosslinks-grid">
+          {%- for item in crosslinks %}
+          {% set href = item.href %}{% set title = item.title %}{% set desc = item.desc %}
+          {% include "components/crosslink-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>

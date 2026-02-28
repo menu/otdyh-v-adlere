@@ -1,0 +1,44 @@
+        <article class="bp-card{% if featured %} bp-card--featured{% endif %}" data-fade
+          id="beach-{{ slug }}"
+          data-zone="{{ zone }}"
+          data-type="{{ type }}"
+          data-audience="{{ audience }}"
+          data-paid="{{ paid }}">
+          <div class="bp-card__img bp-card__img--{{ imgSlug if imgSlug else slug }}"></div>
+          <div class="bp-card__body">
+            <div class="bp-card__header">
+              <h3 class="bp-card__title">{{ title }}</h3>
+              <span class="bp-card__badge bp-card__badge--{{ badgeMod }}">{{ badge }}</span>
+              {%- if extraBadge %}
+              <span class="bp-card__badge bp-card__badge--{{ extraBadgeMod }}">{{ extraBadge }}</span>
+              {%- endif %}
+            </div>
+            {%- if tags %}
+            <div class="bp-card__tags">
+              {%- for tag in tags %}
+              <span class="bp-card__tag bp-card__tag--{{ tag.mod }}">{{ tag.text }}</span>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+            {%- if attrs %}
+            <div class="bp-card__attrs">
+              {%- for attr in attrs %}
+              <div class="bp-card__attr">
+                <span class="bp-card__attr-icon">{{ attr.icon }}</span> {{ attr.text }}
+              </div>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+            <p class="bp-card__text">{{ text }}</p>
+            {%- if pros or cons %}
+            <div class="bp-card__verdict">
+              {%- for pro in pros %}
+              <div><span class="plus">+</span> {{ pro }}</div>
+              {%- endfor %}
+              {%- for con in cons %}
+              <div><span class="minus">&minus;</span> {{ con }}</div>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+          </div>
+        </article>

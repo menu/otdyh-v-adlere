@@ -1,0 +1,24 @@
+  <!-- ===== HERO ===== -->
+  <section class="hero{% if hero.modifier %} {{ hero.modifier }}{% endif %}" id="hero">
+    <div class="container hero__inner">
+      <div class="hero__breadcrumbs">
+        {%- for crumb in hero.breadcrumbs %}
+        {%- if crumb.href %}
+        <a href="{{ crumb.href }}">{{ crumb.text }}</a> <span>/</span>
+        {%- else %}
+        <span>{{ crumb.text }}</span>
+        {%- endif %}
+        {%- endfor %}
+      </div>
+      <h1 class="hero__title">{{ hero.title }}</h1>
+      <p class="hero__subtitle">{{ hero.subtitle }}</p>
+      <div class="hero__facts">
+        {%- for fact in hero.facts %}
+        <div class="hero__fact">
+          <span class="hero__fact-value">{{ fact.value }}</span>
+          <span class="hero__fact-label">{{ fact.label }}</span>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>

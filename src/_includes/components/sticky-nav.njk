@@ -1,0 +1,10 @@
+  <!-- ===== STICKY NAV ===== -->
+  <nav class="sticky-nav" id="sticky-nav">
+    <div class="container">
+      <div class="sticky-nav__list">
+        {%- for link in stickyNav %}
+        <a href="#{{ link.id }}" class="sticky-nav__link">{{ link.text }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+  </nav>
